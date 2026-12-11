@@ -12,6 +12,20 @@
 
 [Aの画面](../docs/design/previews/sf-orbit-week.png) ／ [Bの画面](../docs/design/previews/sf-folio-week.png)
 
+## 実験ノート案（2026-11-25）
+
+本人の「デザインをAIっぽくしたくない」「角ばっているのも、角が丸いのもAIっぽい」との指摘を受けて、[振り返り画面の比較](notebook-week.html)を作成した。上部で明色・暗色を切り替える。仮データは`sf-week.js`と同じ4件。
+
+- 英語の小見出し（WEEKLY RECORD、01 ─ SPRINTなど）、番号、枠の角の飾り、巨大な数字、ライムの強調色をやめた。
+- 色はプロジェクトの識別だけに使う。操作色は青1色。
+- 枠で囲んだカードやボタンを並べない。操作は文字と下線、区切りは罫線で示し、角丸か直角かが目立たないようにした。
+- 累計の折れ線を、日別の積み上げ（1ブロック＝1ポイント、プロジェクト色）と当日・累計の数表に置き換えた。
+- 暗色は青緑ではなく無彩色の背景。
+
+[明色](../docs/design/previews/notebook-week-light.png) ／ [暗色](../docs/design/previews/notebook-week-dark.png) ／ [スマホ](../docs/design/previews/notebook-week-mobile.png)
+
+比較用の画面であり、本番には未反映。
+
 ## 案1の修正版
 
 本人の「配色・機能・形状がまだAIっぽい」との指摘を受けて、[修正版](http://127.0.0.1:4317/revised.html?lang=ja&view=week)を作成した。`revised.html`・`revised.css`・`revised.mjs`が対応する。初稿を上書きせず、同じ仮データで比較できるようにしている。

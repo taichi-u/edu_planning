@@ -1,0 +1,105 @@
+/* 「実験ノート」案。色はプロジェクトの識別だけに使い、強調色・装飾の小見出し・大きな数字を置かない。 */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fbfaf7; --panel: #ffffff; --ink: #1f2328; --muted: #5c6066; --line: #dcd9d1; --rule: #9a988f;
+  --hover: #f1efe9; --action: #165dab;
+  --analysis: #0072b2; --observe: #009e73; --software: #6153b8; --paper: #d55e00;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1c1d1f; --panel: #232427; --ink: #e8e6e1; --muted: #a6a39c; --line: #3a3b3f; --rule: #6c6a66;
+  --hover: #2c2d31; --action: #8fb8ea;
+  --analysis: #4aa8e0; --observe: #36c094; --software: #9b90ec; --paper: #f08a45;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "IBM Plex Sans JP", "Yu Gothic UI", Meiryo, "IPAGothic", sans-serif; }
+h1, h2, h3, p { margin: 0; }
+.num, time { font-variant-numeric: tabular-nums; }
+/* 角の形が目立たないよう、操作は枠で囲まず文字と下線で示す（角丸か直角かを問わず「ボタンの箱」を並べない）。 */
+button { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 0; padding: 4px 0; font-size: 14px; cursor: pointer; }
+button:hover { text-decoration: underline; text-underline-offset: 4px; }
+button.primary { color: var(--action); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+small { display: block; font-size: 13px; color: var(--muted); }
+
+.study-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 24px; font-size: 12px; color: #fff; background: #555; }
+.study-bar nav { display: flex; gap: 2px; }
+.study-bar a { color: #ddd; padding: 2px 10px; text-decoration: none; }
+.study-bar a[aria-current] { color: #fff; background: #333; }
+
+.app-header { display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.app-name { font-size: 16px; font-weight: 600; }
+.header-actions { display: flex; align-items: center; gap: 0; }
+.header-actions button + button { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--line); }
+
+.workspace { display: flex; min-height: calc(100vh - 86px); }
+.projects { width: 210px; flex: none; padding: 16px 12px; border-right: 1px solid var(--line); background: var(--panel); }
+.projects ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.projects h3 { font-size: 12px; font-weight: 400; color: var(--muted); margin: 4px 8px 4px; }
+.projects button:hover { text-decoration: none; background: var(--hover); }
+.projects button { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; border-radius: 0; padding: 6px 8px; text-align: left; }
+.projects button span:nth-last-child(2) { flex: 1; }
+.projects button .num { color: var(--muted); font-size: 13px; }
+.projects button[aria-pressed="true"] { font-weight: 600; box-shadow: inset 2px 0 0 var(--ink); }
+
+.sw { width: 4px; height: 14px; vertical-align: -2px; flex: none; display: inline-block; background: var(--c); }
+[data-p="analysis"] { --c: var(--analysis); } [data-p="observe"] { --c: var(--observe); }
+[data-p="software"] { --c: var(--software); } [data-p="paper"] { --c: var(--paper); }
+
+main { flex: 1; min-width: 0; padding: 0 28px 40px; max-width: 1120px; }
+.tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 12px 0 10px; color: var(--muted); text-decoration: none; font-size: 14px; border-bottom: 2px solid transparent; }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+
+.page-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 0 14px; border-bottom: 1px solid var(--rule); }
+h1 { font-size: 18px; font-weight: 600; }
+h1 .range { margin-left: 14px; font-size: 14px; font-weight: 400; color: var(--muted); }
+.tally { font-size: 15px; text-align: right; }
+.tally b { font-size: 17px; font-variant-numeric: tabular-nums; }
+h2 { font-size: 15px; font-weight: 600; margin: 22px 0 8px; }
+
+/* 日別の完了：1ブロック=1ポイント。積み上げの色はプロジェクト色。 */
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr) 44px; border-top: 1px solid var(--line); }
+.day, .day-legend { display: grid; grid-template-rows: 112px auto auto auto; border-right: 1px solid var(--line); font-size: 13px; }
+.day-legend { border-right: 0; color: var(--muted); font-size: 12px; text-align: right; }
+.day-legend span, .day > div:not(.bars) { padding: 3px 8px; border-top: 1px solid var(--line); }
+.day-legend span:first-child { border-top: 0; }
+.bars { display: flex; flex-direction: column-reverse; align-items: center; padding: 6px 0 0; }
+.stack { width: 46%; height: calc(var(--pt) * 12px); background: var(--c);
+  /* 1ポイントごとの区切り線 */
+  background-image: repeating-linear-gradient(to top, transparent 0 11px, var(--panel) 11px 12px); }
+.day-label { color: var(--muted); }
+.day-pts { color: var(--muted); }
+.day-sum { font-weight: 600; }
+.day.today .day-label { color: var(--ink); font-weight: 600; }
+
+.lower { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; }
+table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
+.list th { text-align: left; font-weight: 400; font-size: 12px; color: var(--muted); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.list td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.list td.num { white-space: nowrap; color: var(--muted); }
+.list .r { text-align: right; padding-right: 0; }
+.list .proj { white-space: nowrap; font-size: 13px; }
+.list .proj .sw { margin-right: 6px; }
+details summary { cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary:hover { text-decoration: underline; }
+details p { font-size: 13px; color: var(--muted); padding-top: 4px; }
+.kind { white-space: nowrap; font-size: 13px; }
+.mark { display: inline-block; width: 9px; height: 9px; margin-right: 7px; transform: rotate(45deg); border: 2px solid var(--c); }
+.mark.deadline { background: var(--c); }
+
+@media (max-width: 760px) {
+  .projects { display: none; }
+  main { padding: 0 16px 32px; }
+  .tabs { gap: 16px; overflow-x: auto; }
+  .page-head { flex-direction: column; }
+  .tally { text-align: left; }
+  .lower { grid-template-columns: 1fr; gap: 0; }
+  .header-actions button:not(.primary) { display: none; }
+  .header-actions button + button { border-left: 0; }
+  .week-grid { grid-template-columns: repeat(7, 1fr) 36px; }
+  .day-label, .day-legend { white-space: nowrap; }
+  .day-legend span, .day > div:not(.bars) { padding: 3px 4px; }
+  .day-label .num { display: none; }
+}
